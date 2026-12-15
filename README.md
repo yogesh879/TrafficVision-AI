@@ -2,8 +2,6 @@
 
 **TrafficVision AI** is an end-to-end, India-oriented intelligent traffic monitoring and vehicle safety command center built with **pretrained AI models** (YOLO11, ByteTrack, EasyOCR), **FastAPI**, **MongoDB**, and **React + Vite + Tailwind CSS**.
 
-> **Design Principle**: No owner lookup, cross-camera identity tracking, or automated penalties. `Unknown` is a valid result for unreadable plates or missing sensors. All safety candidates require human review.
-
 ---
 
 ## 1. Key Features
