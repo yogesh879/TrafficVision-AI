@@ -6,6 +6,9 @@
 
 ## 1. Key Features
 
+
+---
+
 ### Vehicle Detection, Tracking & Counting
 - Real-time detection of **cars, motorcycles, buses, trucks, and persons** using `yolo11n.pt`.
 - Multi-object tracking with **ByteTrack** (`bytetrack.yaml`) and session-local temporary tracking IDs (`V001`, `V002`, ...).
