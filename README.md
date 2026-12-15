@@ -178,3 +178,80 @@ Build the frontend production bundle:
 cd frontend
 npm.cmd run build
 ```
+
+---
+
+## 9. System Architecture & Data Flow
+
+```text
+[Authorized Video / Webcam / RTSP]
+        │
+        ▼
+[OpenCV Decoder] ──► [YOLO11n + ByteTrack] ──► [Directional Line Counter]
+        │                     │
+        │                     ├──► [Calibrated Speed Estimator (km/h)]
+        │                     ├──► [Passenger Screener (YOLO11n-pose / Overlap)]
+        │                     ├──► [Cargo Geometry Assessor (YOLO11n-seg)]
+        │                     └──► [Controlled ANPR (EasyOCR + Indian/BH Regex)]
+        │
+        ▼
+[FastAPI Backend + MJPEG Stream + WebSocket (/ws/traffic)]
+        │
+        ├──► [MongoDB (9 Collections + Indexes)]
+        └──► [React + Vite + Tailwind CSS Command Center]
+```
+
+---
+
+## 10. Database Collections & Indexes (`trafficvision_ai`)
+
+| Collection | Purpose | Key Indexes |
+| :--- | :--- | :--- |
+| `users` | Role-based accounts (`admin`, `operator`, `analyst`) | `email` (unique) |
+| `cameras` | Authorized camera/RTSP/webcam sources & calibration | `camera_id` (unique) |
+| `sessions` | Video/camera processing sessions | `(camera_id, started_at)` |
+| `aggregates` | 5-minute anonymized traffic counts & occupancy | `(camera_id, window_start)` |
+| `events` | Safety candidates requiring human review | `(status, created_at)`, `evidence_expires_at` |
+| `sensor_readings` | Calibrated load-cell / Weigh-in-Motion observations | `(lane, timestamp, idempotency_key)` (unique) |
+| `audit_logs` | Immutable actor/action/target audit trail | `timestamp` |
+| `model_registry` | Pretrained model metadata, SHA-256 & status | `model_id` (unique) |
+| `configurations` | Retention, masking & sensor simulation settings | `key` |
+
+---
+
+## 11. Environment Variables Reference
+
+| Variable | Description | Default (Local Dev) |
+| :--- | :--- | :--- |
+| `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/` |
+| `MONGO_DB_NAME` | Target database name | `trafficvision_ai` |
+| `JWT_SECRET` | HS256 signing secret | Auto-generated in `.env` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | JWT token lifetime | `60` |
+| `SEED_DEMO_USERS` | Auto-seed dev accounts on startup | `true` (set `false` in prod) |
+| `DEVICE` | Inference device (`auto`, `cpu`, `cuda`) | `auto` |
+| `CONFIDENCE_THRESHOLD` | YOLO11 detection threshold | `0.5` |
+| `EVIDENCE_RETENTION_HOURS` | Evidence TTL in hours | `24` |
+| `MASK_NUMBER_PLATES` | Mask middle characters of plates | `true` |
+| `ENABLE_SIMULATED_SENSOR` | Enable labeled simulated weight sensor | `true` |
+
+---
+
+## 12. Docker Compose Deployment
+
+To run the full stack (MongoDB, FastAPI backend, React frontend) with Docker:
+
+```powershell
+docker compose up --build -d
+```
+
+- Model checkpoints in `./models` are mounted read-only.
+- MongoDB data is persisted in the `mongo_data` volume.
+
+---
+
+## 13. Security, Privacy & Limitations
+
+- **No Automated Penalties**: All safety detections (overloading, overspeeding, unsafe cargo) are flagged as `pending_review` candidates and require human operator/admin review.
+- **No Owner Lookup**: TrafficVision AI does not perform vehicle owner lookup or cross-camera identity tracking.
+- **Physical Weight Sensors**: Visual appearance cannot establish gross vehicle weight. Actual weight exceedance requires calibrated load-cell or Weigh-in-Motion sensors; simulated readings are explicitly labeled.
+- **Calibrated Speed**: Speed estimation requires camera calibration (`pixels_per_meter`); uncalibrated feeds display `Speed Unavailable`.
