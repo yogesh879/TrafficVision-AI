@@ -1,0 +1,121 @@
+[
+  {
+    "model_id": "yolo11n",
+    "filename": "yolo11n.pt",
+    "purpose": "Vehicle and person detection",
+    "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "license": "AGPL-3.0 / Ultralytics Enterprise",
+    "version": "11n",
+    "supported_classes": [
+      "person",
+      "car",
+      "motorcycle",
+      "bus",
+      "truck"
+    ],
+    "path": "models\\yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "download_status": "downloaded",
+    "loading_status": "loaded",
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "validation_status": "verified_smoke",
+    "inference_latency_ms": 125.01
+  },
+  {
+    "model_id": "yolo11n-pose",
+    "filename": "yolo11n-pose.pt",
+    "purpose": "Human pose estimation for passenger association",
+    "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-pose.pt",
+    "license": "AGPL-3.0 / Ultralytics Enterprise",
+    "version": "11n-pose",
+    "supported_classes": [
+      "person_keypoints"
+    ],
+    "path": "models\\yolo11n-pose.pt",
+    "sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+    "download_status": "downloaded",
+    "loading_status": "loaded",
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "validation_status": "verified_smoke",
+    "inference_latency_ms": 104.22
+  },
+  {
+    "model_id": "yolo11n-seg",
+    "filename": "yolo11n-seg.pt",
+    "purpose": "Object segmentation for cargo geometry aid",
+    "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-seg.pt",
+    "license": "AGPL-3.0 / Ultralytics Enterprise",
+    "version": "11n-seg",
+    "supported_classes": [
+      "coco_masks"
+    ],
+    "path": "models\\yolo11n-seg.pt",
+    "sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "download_status": "downloaded",
+    "loading_status": "loaded",
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "validation_status": "verified_smoke",
+    "inference_latency_ms": 112.11
+  },
+  {
+    "model_id": "anpr-detector",
+    "filename": "",
+    "purpose": "Number plate localization",
+    "source_url": "unselected",
+    "license": "unverified",
+    "version": "none",
+    "supported_classes": [
+      "license_plate"
+    ],
+    "download_status": "unavailable",
+    "loading_status": "unavailable",
+    "validation_status": "unselected",
+    "path": null,
+    "sha256": null,
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "inference_latency_ms": null
+  },
+  {
+    "model_id": "helmet-detector",
+    "filename": "",
+    "purpose": "Motorcycle helmet detection",
+    "source_url": "unselected",
+    "license": "unverified",
+    "version": "none",
+    "supported_classes": [
+      "helmet",
+      "no_helmet"
+    ],
+    "download_status": "unavailable",
+    "loading_status": "unavailable",
+    "validation_status": "unselected",
+    "path": null,
+    "sha256": null,
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "inference_latency_ms": null
+  },
+  {
+    "model_id": "autorickshaw-detector",
+    "filename": "",
+    "purpose": "Indian auto-rickshaw detection",
+    "source_url": "unselected",
+    "license": "unverified",
+    "version": "none",
+    "supported_classes": [
+      "auto_rickshaw"
+    ],
+    "download_status": "unavailable",
+    "loading_status": "unavailable",
+    "validation_status": "unselected",
+    "path": null,
+    "sha256": null,
+    "device": "cpu",
+    "confidence_threshold": 0.5,
+    "inference_latency_ms": null
+  }
+]
